@@ -155,3 +155,28 @@ th:last-child, td:last-child { text-align: right; }
   max-width: 640px;
   margin: 0 auto 1rem;
 }
+.alerts {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto 1rem;
+}
+
+.alert {
+  padding: 8px 12px;
+  border-radius: 6px;
+  margin-bottom: 6px;
+  text-align: left;
+  font-size: 0.9rem;
+}
+
+.alert.warning {
+  background: #3a2e0f;
+  border: 1px solid #d29922;
+  color: #f0c85a;
+}
+
+.alert.critical {
+  background: #3d1518;
+  border: 1px solid #f85149;
+  color: #ff8b85;
+}
