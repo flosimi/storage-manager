@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
+import { UsageBar } from "./UsageBar";
 import "./App.css";
 
 type RamSnapshot = {
@@ -31,12 +32,6 @@ function formatBytes(bytes: number): string {
     unit++;
   }
   return unit === 0 ? `${bytes} B` : `${value.toFixed(1)} ${units[unit]}`;
-}
-
-function usageLevel(percent: number): string {
-  if (percent > 90) return "critical";
-  if (percent > 70) return "warn";
-  return "ok";
 }
 
 function App() {
@@ -86,12 +81,7 @@ function App() {
             RAM: {formatBytes(ram.used)} used of {formatBytes(ram.total)} (
             {ramPercent.toFixed(0)}%)
           </p>
-          <div className="bar">
-            <div
-              className={`bar-fill ${usageLevel(ramPercent)}`}
-              style={{ width: `${ramPercent}%` }}
-            />
-          </div>
+          <UsageBar percent={ramPercent} />
         </div>
       )}
 
@@ -108,12 +98,7 @@ function App() {
                 {formatBytes(used)} used of {formatBytes(d.total)} (
                 {percent.toFixed(0)}%), {formatBytes(d.available)} free
               </p>
-              <div className="bar">
-                <div
-                  className={`bar-fill ${usageLevel(percent)}`}
-                  style={{ width: `${percent}%` }}
-                />
-              </div>
+              <UsageBar percent={percent} />
             </div>
           );
         })}
