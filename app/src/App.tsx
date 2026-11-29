@@ -23,6 +23,12 @@ type DiskInfo = {
 
 type ProcessMemory = { pid: number; name: string; memory_bytes: number };
 
+type Alert ={
+  source:{kind: "ram"}|{kind: "disk", mount_point: string};
+  severity: "warning" | "critical";
+  message: string;
+}
+
 function formatBytes(bytes: number): string {
   const units = ["B", "KiB", "MiB", "GiB", "TiB"];
   let value = bytes;
@@ -70,11 +76,28 @@ function App() {
   }, []);
 
   const ramPercent = ram ? (ram.used / ram.total) * 100 : 0;
+  const [alerts, setAlerts] = useState<Alert[]>([]);
 
+  async function refreshAlerts() {
+    setAlerts(await invoke<Alert[]>("get_alerts"));
+  }
+  useEffect(() => {
+    refreshAlerts();
+    const id = setInterval(refreshAlerts, 5000);
+    return () => clearInterval(id);
+  }, []);
   return (
     <main className="container">
       <h1>Storage Manager</h1>
-
+      {alerts.length > 0 && (
+  <div className="alerts">
+    {alerts.map((a) => (
+      <div key={a.message} className={`alert ${a.severity}`}>
+        {a.message}
+      </div>
+    ))}
+  </div>
+)}
       {ram && (
         <div className="ram">
           <p>
@@ -124,5 +147,6 @@ function App() {
     </main>
   );
 }
+
 
 export default App;
